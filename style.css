@@ -71,12 +71,6 @@ button { font: inherit; cursor: pointer; }
 .dugme.cizgi { border-color: var(--lacivert); color: var(--lacivert); }
 
 /* Geri sayim */
-.sayac { margin-top: 40px; animation: icgir .7s .32s ease both; }
-.sayac-etiket { display: block; font-family: var(--baslik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sari); margin-bottom: 10px; }
-.sayac-kutular { display: flex; gap: 10px; }
-.sayac-kutular div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); min-width: 74px; padding: 10px 12px 8px; text-align: center; }
-.sayac-kutular b { display: block; font-family: var(--baslik); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
-.sayac-kutular small { font-size: 12px; color: #B9B3A8; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Haber bandi */
 .bant { position: relative; z-index: 2; display: flex; background: #fff; color: var(--lacivert); font-family: var(--baslik); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; overflow: hidden; }
@@ -108,7 +102,8 @@ h2 { font-family: var(--baslik); font-weight: 700; font-size: clamp(30px, 4vw, 4
 
 /* Rakamlar */
 .rakamlar { background: var(--lacivert); color: var(--kagit); padding: 56px 0; }
-.rakam-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
+.stand { text-align: center; color: #B9B3A8; font-size: 13px; margin: 28px 0 0; }
+.rakam-izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
 .rakam-izgara b { display: block; font-family: var(--baslik); font-size: clamp(48px, 6vw, 72px); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .rakam-izgara div:nth-child(2) b { color: var(--sari); }
 .rakam-izgara div:nth-child(3) b { color: var(--kirmizi); }
@@ -184,8 +179,6 @@ h2 { font-family: var(--baslik); font-weight: 700; font-size: clamp(30px, 4vw, 4
   .giris::before { background: linear-gradient(180deg, rgba(11,14,20,.55) 0%, rgba(11,14,20,.92) 70%); }
   .giris-bg img { object-position: 70% center; }
   .giris-ic { padding-top: 56px; padding-bottom: 48px; }
-  .sayac-kutular div { min-width: 0; flex: 1; padding: 8px 4px 6px; }
-  .sayac-kutular b { font-size: 26px; }
   .vitrin { grid-template-columns: 1fr; gap: 22px; }
   .rakam-izgara { grid-template-columns: 1fr; gap: 22px; }
   .folgen { grid-template-columns: 1fr; gap: 20px; }

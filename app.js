@@ -28,13 +28,14 @@
 
   /* Einblenden + Zaehler */
   function say(el) {
-    var hedef = +el.getAttribute('data-say'), ek = el.getAttribute('data-ek') || '';
-    if (azHareket || hedef === 0) { el.textContent = hedef + ek; return; }
+    var hedef = +el.getAttribute('data-say'), ek = el.getAttribute('data-ek') || '', ond = hedef % 1 ? 1 : 0;
+    function yaz(n) { el.textContent = n.toLocaleString('de-DE', { minimumFractionDigits: ond, maximumFractionDigits: ond }) + ek; }
+    if (azHareket || hedef === 0) { yaz(hedef); return; }
     var t0 = null;
     function adim(t) {
       if (!t0) t0 = t;
       var p = Math.min((t - t0) / 1100, 1);
-      el.textContent = Math.round(hedef * (1 - Math.pow(1 - p, 3))) + ek;
+      yaz(p < 1 ? hedef * (1 - Math.pow(1 - p, 3)) : hedef);
       if (p < 1) requestAnimationFrame(adim);
     }
     requestAnimationFrame(adim);
@@ -55,23 +56,6 @@
     d.querySelectorAll('[data-say]').forEach(say);
   }
 
-  /* Countdown bis zur Zwischenwahl (3. Nov., Wahllokale oeffnen ca. 6 Uhr Ostkueste = 12 Uhr MEZ) */
-  var sayac = d.getElementById('sayac'), hedefZ = Date.UTC(2026, 10, 3, 11, 0, 0);
-  if (sayac && Date.now() < hedefZ) {
-    sayac.hidden = false;
-    var alan = {}; sayac.querySelectorAll('[data-s]').forEach(function (b) { alan[b.getAttribute('data-s')] = b; });
-    function iki(n) { return n < 10 ? '0' + n : '' + n; }
-    function guncelle() {
-      var k = Math.max(0, hedefZ - Date.now()) / 1000;
-      alan.g.textContent = Math.floor(k / 86400);
-      alan.s.textContent = iki(Math.floor(k % 86400 / 3600));
-      alan.d.textContent = iki(Math.floor(k % 3600 / 60));
-      alan.sn.textContent = iki(Math.floor(k % 60));
-      if (k <= 0) sayac.hidden = true;
-    }
-    guncelle(); setInterval(guncelle, 1000);
-  }
-
   /* Video erst nach Klick laden (youtube-nocookie) */
   d.querySelectorAll('.oynat').forEach(function (o) {
     o.addEventListener('click', function () {
@@ -86,21 +70,21 @@
   /* Themenfilter + "Mehr anzeigen" */
   var liste = d.getElementById('liste'), daha = d.getElementById('daha'), bos = d.getElementById('bos');
   if (liste) {
-    var kartlar = [].slice.call(liste.querySelectorAll('.folge')), filtre = 'alle', acik = false, ILK = 6;
+    var kartlar = [].slice.call(liste.querySelectorAll('.folge')), filtre = 'alle', ILK = 9, sinir = ILK;
     function goster() {
       var uyan = kartlar.filter(function (k) { return filtre === 'alle' || k.getAttribute('data-t') === filtre; });
       kartlar.forEach(function (k) { k.classList.add('gizli'); });
-      uyan.forEach(function (k, i) { if (acik || i < ILK) { k.classList.remove('gizli'); k.classList.add('gorundu'); } });
-      daha.hidden = acik || uyan.length <= ILK;
+      uyan.forEach(function (k, i) { if (i < sinir) { k.classList.remove('gizli'); k.classList.add('gorundu'); } });
+      daha.hidden = uyan.length <= sinir;
       bos.hidden = uyan.length > 0;
     }
     d.querySelectorAll('.filtre button').forEach(function (b) {
       b.addEventListener('click', function () {
         d.querySelectorAll('.filtre button').forEach(function (x) { x.classList.remove('aktif'); });
-        b.classList.add('aktif'); filtre = b.getAttribute('data-f'); goster();
+        b.classList.add('aktif'); filtre = b.getAttribute('data-f'); sinir = ILK; goster();
       });
     });
-    daha.addEventListener('click', function () { acik = true; goster(); });
+    daha.addEventListener('click', function () { sinir += 12; goster(); });
     goster();
   }
 })();
